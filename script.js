@@ -8,7 +8,7 @@ if(menuBtn&&nav){
  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="MENU"}));
 }
 if(reduceMotion) return;
-if(window.AOS) AOS.init({once:true,duration:850,easing:"ease-out-cubic",offset:90,disable:()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches});
+if(window.AOS){ document.body.classList.add("aos-ready"); AOS.init({once:true,duration:850,easing:"ease-out-cubic",offset:90,disable:()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches}); }
 let lenis=null;
 if(window.Lenis&&window.gsap&&window.ScrollTrigger){
  lenis=new Lenis({duration:1.05,smoothWheel:true,anchors:true,wheelMultiplier:.9,touchMultiplier:1.1});
