@@ -36,3 +36,5 @@ html.lenis,html.lenis body{height:auto}
 .process-stage .step.is-active{border-top-color:rgba(215,168,75,.6)}
 @media(max-width:760px){.hero-vanta{inset:0 -18px 32px;opacity:.25}.hero-vanta:after{background:linear-gradient(180deg,rgba(11,11,10,.2),#0b0b0a 96%)}.process-stage{min-height:0}.process-grid{min-height:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}[data-aos],.reveal{opacity:1!important;transform:none!important;visibility:visible!important;transition:none!important}.hero-vanta{display:none!important}.marquee-track,.mandala,.ring.r2{animation:none!important}}
+
+body:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important;visibility:visible!important}
