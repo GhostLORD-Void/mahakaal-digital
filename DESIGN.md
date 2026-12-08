@@ -1,40 +1,31 @@
-# VOID / SIGNAL — Design system
+# MAHAKAAL × GHOSTLORD — Art direction and design system
 
 ## Direction
-A technical editorial identity for GhostLORD / VOID. The design keeps the existing dark, independent-builder character while replacing the generic neon-tech treatment with a more tactile, deliberate system: ink-black surfaces, warm off-white type, acid-lime signal accents and controlled ultraviolet.
+A devotional-cosmic developer portfolio identity inspired by the supplied visual reference. The experience pairs a dramatic Mahakaal-inspired hero with credible, readable engineering content. The deity artwork is an original vector illustration rather than a copy of the reference screenshot.
 
-## Reference study
-- Existing source: https://ghostlord-void.github.io/mahakaal-digital/
-- Awwwards craft references researched: editorial scale, typography-led hierarchy, purposeful motion, restrained color, tactile texture and narrative-led project presentation.
-- Reference reading: https://github.com/juliobsz/skills/blob/main/awwwards/references/art-direction.md
-- Reference reading: https://www.behance.net/gallery/249940813/Sirnik-Studio-A-Premium-Webflow-Portfolio
+## Visual tokens
+- Near-black violet ink: #08050F; raised panels: #140B20 / #1B0D2B
+- Primary text: #F7F2FB; muted text: #B6A9C4
+- Electric violet: #B72CFF; deep purple: #7925F5; pink signal: #F04BFF; restrained red accent: #FF334D
+- Display: Space Grotesk; body: DM Sans; metadata: JetBrains Mono; brush accent: Kaushan Script
+- Content max width: 1320px; fluid gutters; mobile-first single-column hero below 760px
 
-## Tokens
-- Ink: #09090D; elevated surface: #101016 / #17171F
-- Paper: #F3F0E9; muted: #AAA6B2; quiet: #77737F
-- Signal lime: #C6F36A; ultraviolet: #8768F7
-- Display: Space Grotesk; body: DM Sans; metadata: JetBrains Mono
-- Layout: 1280px max content width; fluid gutters; 12px card gaps
-- Motion: 200–700ms ease-out reveals, slow orbital SVG rotation, continuous marquee; all non-essential motion disabled for prefers-reduced-motion.
-
-## Layout and components
-- Sticky glass header with compact nav and mobile disclosure menu
-- Editorial hero with two-column copy/artwork split and a bespoke orbital SVG
-- Repeating focus ticker
-- Featured APEX project with custom CSS visual, followed by concise project index
-- Asymmetric capability bento grid
-- Principles as a four-row editorial list
-- High-contrast lime contact panel
-- Minimal footer and reading progress indicator
+## Page structure
+- Sticky glass navigation with Home, Projects, Skills, About, Blog and Contact anchors
+- Cinematic two-column hero with original SVG cosmic artwork, brush headline, mantra, CTA and capability strip
+- Focus ticker
+- Featured APEX card and concise repository list
+- Capability bento grid
+- Four engineering principles
+- Field-notes / blog introduction
+- High-contrast purple contact panel and compact footer
 
 ## Interaction and accessibility
-- Semantic landmarks and heading hierarchy; skip link and visible keyboard focus
-- Mobile navigation closes on link selection and Escape
-- IntersectionObserver reveal transitions with a no-motion fallback
-- Scroll progress and active-section navigation
-- Copy GitHub handle feedback; clipboard failure remains understandable
-- No cursor replacement, autoplay media or WebGL dependency
-- External links open in a new tab with noopener/noreferrer
+- Semantic landmarks, skip link, keyboard focus styles, aria-current navigation state
+- Mobile disclosure menu closes on link selection and Escape
+- Scroll progress and IntersectionObserver reveals
+- Reduced-motion preference disables nonessential animation
+- External links use noopener/noreferrer
 
 ## Implementation
-Static HTML, CSS and vanilla JavaScript. No build step or runtime framework. Fonts are progressive enhancements; system fallbacks remain available. Existing project descriptions, repository URLs, avatar and site metadata are retained.
+Static HTML, CSS and vanilla JavaScript; no build tooling or runtime framework. Existing project summaries and repository destinations are retained. Social destinations that were not supplied as account URLs remain generic platform entry points and should be replaced with actual profiles when known.
