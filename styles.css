@@ -216,3 +216,43 @@ body:not(.aos-ready) [data-aos] { opacity: 1 !important; transform: none !import
   .back-to-top { transition: none; transform: none; }
   .process-step { will-change: auto; }
 }
+
+
+/* MAHAKAAL visual direction: cosmic black, ash, crimson and sacred fire. */
+:root{--bg:#030303;--surface:#090909;--surface-2:#111;--text:#f4f0ed;--muted:#aaa2a0;--gold:#e21b2d;--gold-light:#f3d9d9;--line:rgba(236,35,48,.22)}
+body{background:#030303}
+.site-header{background:rgba(3,3,3,.88);border-bottom-color:rgba(255,255,255,.12)}
+.brand-symbol{border-color:#d7192d;color:#f21d32;box-shadow:0 0 22px rgba(225,20,42,.2)}
+.brand-name b{color:#f21d32}
+.site-nav .nav-contact{border-color:#c5162a;color:#f1dfe0}
+.site-nav a:hover,.site-nav a[aria-current=location]{color:#ff3447}
+.hero{min-height:min(820px,calc(100svh - 86px));background:radial-gradient(ellipse at 72% 46%,rgba(220,220,220,.15),transparent 28%),radial-gradient(ellipse at 72% 48%,rgba(255,255,255,.09),transparent 45%),radial-gradient(ellipse at 80% 85%,rgba(160,0,18,.22),transparent 38%)}
+.hero-atmosphere{opacity:1;background:radial-gradient(circle at 72% 42%,rgba(255,255,255,.22) 0 1px,transparent 2px),radial-gradient(ellipse at 73% 43%,#d0d0d0 0 17%,#777 18%,#272727 29%,transparent 30%),radial-gradient(ellipse at 75% 48%,rgba(255,255,255,.12),transparent 48%),radial-gradient(ellipse at 50% 100%,rgba(176,0,20,.22),transparent 55%);filter:contrast(1.12)}
+.hero-atmosphere:before{content:"";position:absolute;width:min(40vw,510px);aspect-ratio:1;right:5%;top:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5f5f5,#a9a9a9 35%,#4b4b4b 65%,#151515 78%);box-shadow:0 0 80px rgba(255,255,255,.22),0 0 160px rgba(255,255,255,.1);opacity:.55;filter:grayscale(1)}
+.hero-atmosphere:after{background:linear-gradient(90deg,#030303 0%,rgba(3,3,3,.94) 25%,rgba(3,3,3,.25) 72%,rgba(3,3,3,.35) 100%),linear-gradient(0deg,#030303,transparent 18%,transparent 82%,#030303)}
+.maha-title{font-family:var(--sans);font-size:clamp(64px,9.4vw,132px);line-height:.82;letter-spacing:-.09em;font-weight:800;text-shadow:0 7px 35px rgba(0,0,0,.8)}
+.maha-title em{color:#e8e4e2;font-family:var(--serif);font-style:italic;letter-spacing:-.065em;text-shadow:2px 3px 0 #8c0717,0 0 35px rgba(220,0,24,.3)}
+.eyebrow{color:#ff3447}.eyebrow-line{background:#ed1b32}
+.hero-description{color:#c5bdbb;max-width:450px}
+.button-primary{background:#d7192d;color:#fff}.button-primary:hover{background:#fa263d}
+.button-link span{color:#ff3447}
+.hero-emblem{height:500px}
+.emblem-orbit{border-color:rgba(255,255,255,.23);box-shadow:0 0 80px rgba(255,255,255,.07),inset 0 0 55px rgba(255,255,255,.06)}
+.orbit-three{border-color:rgba(220,25,45,.55)}
+.emblem-core{width:190px;background:radial-gradient(circle at 40% 30%,#f0f0f0,#777 32%,#242424 66%,#080808 80%);box-shadow:0 0 90px rgba(255,255,255,.18),0 0 180px rgba(180,0,20,.18)}
+.emblem-core span{color:#d7192d;text-shadow:0 0 18px rgba(215,25,45,.6)}
+.trident-mark{position:absolute;z-index:2;right:7%;top:8%;font-size:clamp(76px,10vw,130px);filter:grayscale(1) drop-shadow(0 0 18px rgba(220,20,40,.7));transform:rotate(5deg)}
+.emblem-caption{color:#f04453;letter-spacing:.17em}
+.hero-meta{border-color:rgba(255,255,255,.15);color:#a9a1a0}.hero-meta b{color:#f3263c}
+.ticker{background:#090909;border-color:rgba(230,20,40,.25)}.ticker-track span{color:#c8c0be}.ticker-track i{color:#f3263c}
+.section-heading h2 em,.contact-section h2 em{color:#f0dede;text-shadow:1px 2px 0 #8f0718}
+.service-grid{border-color:rgba(230,20,40,.24)}.service-card + .service-card{border-left-color:rgba(230,20,40,.24)}
+.card-top,.step-kicker{color:#f3263c}.service-glyph{border-color:rgba(230,20,40,.35);color:#ff3447}
+.manifesto{background:linear-gradient(115deg,#17070a,#080707 68%);border-color:rgba(230,20,40,.22)}
+.manifesto-watermark{color:rgba(215,15,35,.055)}.manifesto-hindi{color:#e0d3d2}.manifesto-signoff{color:#f3263c}
+.process-progress span{background:#e21b2d}.step-number{color:#f4dfe0}.process-step + .process-step{border-left-color:rgba(230,20,40,.2)}
+.contact-section{background:radial-gradient(ellipse at 10% 90%,rgba(155,0,22,.2),transparent 50%),#080707;border-color:rgba(230,20,40,.22)}
+.site-footer{color:#928888}.footer-brand{color:#f0dede}.back-to-top{border-color:rgba(230,20,40,.55);color:#ff3447}
+::selection{background:#e21b2d;color:#fff}
+@media(max-width:760px){.hero{background:radial-gradient(ellipse at 50% 25%,rgba(230,230,230,.13),transparent 35%),radial-gradient(ellipse at 50% 70%,rgba(155,0,20,.18),transparent 50%)}.hero-atmosphere:before{width:78vw;right:8%;top:3%;opacity:.3}.hero-emblem{height:300px}.trident-mark{font-size:76px;right:2%;top:0}.maha-title{font-size:clamp(58px,15vw,88px)}}
+@media(prefers-reduced-motion:reduce){.orbit-three{animation:none}}
