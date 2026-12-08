@@ -1,16 +1,11 @@
 (() => {
   "use strict";
-
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Only hide reveal elements after JavaScript is ready; no-JS users see all content.
-  if (!reducedMotion.matches) document.documentElement.classList.add("js-motion");
-
-  // Mobile navigation: close on selection, Escape and desktop resize.
   const menuButton = $(".menu-toggle");
   const navigation = $("#primary-navigation");
   if (menuButton && navigation) {
@@ -37,7 +32,6 @@
     }, { passive: true });
   }
 
-  // Lightweight scroll UI, batched to one animation frame.
   const progress = $(".reading-progress span");
   const header = $(".site-header");
   const topButton = $(".back-to-top");
@@ -57,26 +51,23 @@
     }
   }, { passive: true });
   updateScroll();
-  topButton?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
-  });
+  topButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" }));
 
-  // Progressive enhancement: reveal content as it enters view.
   const revealItems = $$(".reveal");
   if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-motion");
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
     revealItems.forEach(item => revealObserver.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add("is-visible"));
   }
 
-  // Highlight the section currently in view without continuous scroll polling.
   const navLinks = $$("#primary-navigation a[href^='#']");
   const sections = navLinks.map(link => $(link.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
@@ -84,34 +75,32 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         navLinks.forEach(link => {
-          if (link.getAttribute("href") === "#" + entry.target.id) {
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.removeAttribute("aria-current");
-          }
+          if (link.getAttribute("href") === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         });
       });
     }, { rootMargin: "-38% 0px -52% 0px", threshold: 0 });
     sections.forEach(section => navObserver.observe(section));
   }
 
-  // Mark process milestones as they become visible.
-  if ("IntersectionObserver" in window) {
-    const stepObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("is-visible");
-      });
-    }, { threshold: 0.35 });
-    $$(".process-step").forEach(step => stepObserver.observe(step));
-  } else {
-    $$(".process-step").forEach(step => step.classList.add("is-visible"));
+  const copyButton = $(".copy-handle");
+  const copyFeedback = $(".copy-feedback");
+  if (copyButton && copyFeedback) {
+    copyButton.addEventListener("click", async () => {
+      const value = copyButton.dataset.copy || "";
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(value);
+        copyFeedback.textContent = "GitHub handle copied.";
+      } catch {
+        copyFeedback.textContent = "Copy unavailable here — use @GhostLORD-Void on GitHub.";
+      }
+    });
   }
 
-  // If the visitor enables reduced motion while the page is open, reveal everything.
   reducedMotion.addEventListener?.("change", event => {
     if (!event.matches) return;
     document.documentElement.classList.remove("js-motion");
     revealItems.forEach(item => item.classList.add("is-visible"));
-    $$(".process-step").forEach(step => step.classList.add("is-visible"));
   });
 })();
