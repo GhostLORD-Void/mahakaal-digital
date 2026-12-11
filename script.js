@@ -92,4 +92,34 @@
       }
     });
   }
+
+  // Pointer-driven depth is desktop-only and disabled for reduced-motion users.
+  if (!reduceMotion.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const hero = $(".hero");
+    if (hero) {
+      let pointerFrame = 0;
+      hero.addEventListener("pointermove", event => {
+        if (pointerFrame) return;
+        pointerFrame = window.requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          hero.style.setProperty("--pointer-x", (x * -14).toFixed(1) + "px");
+          hero.style.setProperty("--pointer-y", (y * -10).toFixed(1) + "px");
+          pointerFrame = 0;
+        });
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => {
+        hero.style.setProperty("--pointer-x", "0px");
+        hero.style.setProperty("--pointer-y", "0px");
+      }, { passive: true });
+    }
+    $$(".featured-project, .cap-card, .journal-inner").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--glow-x", (event.clientX - rect.left) + "px");
+        card.style.setProperty("--glow-y", (event.clientY - rect.top) + "px");
+      }, { passive: true });
+    });
+  }
 })();
