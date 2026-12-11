@@ -71,3 +71,31 @@
  .hero{padding-inline:16px}.hero h1>span{font-size:57px}.hero h1>strong{font-size:52px}
  .hero-tagline{font-size:9px}.mantra{font-size:12px}
 }
+
+
+/* Motion upgrade: layered atmosphere, depth and tactile hover states. */
+.hero{--pointer-x:0px;--pointer-y:0px}
+.hero:after{content:"";position:absolute;z-index:-1;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 72% 42%,rgba(181,44,255,.18),transparent 34%),radial-gradient(ellipse at 20% 78%,rgba(72,32,180,.14),transparent 32%);animation:void-pulse 9s ease-in-out infinite alternate}
+.hero-backdrop{transform:translate3d(var(--pointer-x),var(--pointer-y),0) scale(1.045);transition:transform .18s ease-out;will-change:transform}
+.hero-art img{transform:translate3d(calc(var(--pointer-x)*-.55),calc(var(--pointer-y)*-.55),0) scale(1.025);animation:art-float 11s ease-in-out infinite;will-change:transform}
+.hero-copy{animation:hero-arrive 1s cubic-bezier(.16,1,.3,1) both}
+.hero-focus{animation:focus-arrive 1.1s .22s cubic-bezier(.16,1,.3,1) both}
+.art-stamp{animation:stamp-glow 4s ease-in-out infinite alternate}
+.ticker-track{will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.featured-project,.cap-card,.journal-inner{position:relative;isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.featured-project:before,.cap-card:before,.journal-inner:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(191,76,255,.16),transparent 65%);transition:opacity .3s}
+.featured-project:hover:before,.cap-card:hover:before,.journal-inner:hover:before{opacity:1}
+.project-row,.principle,.button,.project-arrow,.header-cta{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+.project-row:hover{transform:translateX(5px)}
+.project-arrow:hover,.footer-top:hover{box-shadow:0 0 22px rgba(181,42,255,.42)}
+.button-primary{position:relative;overflow:hidden}
+.button-primary:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s ease}
+.button-primary:hover:after{left:125%}
+@keyframes void-pulse{from{opacity:.45;transform:scale(.96) rotate(-3deg)}to{opacity:1;transform:scale(1.04) rotate(3deg)}}
+@keyframes art-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes hero-arrive{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes focus-arrive{from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes stamp-glow{from{filter:drop-shadow(0 0 5px rgba(162,26,255,.35));transform:rotate(-7deg) scale(.96)}to{filter:drop-shadow(0 0 22px rgba(210,70,255,.9));transform:rotate(7deg) scale(1.04)}}
+@media(max-width:760px){.hero-backdrop{transform:none}.hero-art img{animation-duration:14s}.hero:after{inset:0}.project-row:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-art img,.hero-copy,.hero-focus,.art-stamp{animation:none!important}.hero-backdrop,.hero-art img{transform:none!important}.featured-project,.cap-card,.journal-inner,.project-row{transition:none!important}}
