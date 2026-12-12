@@ -99,3 +99,67 @@
 @keyframes stamp-glow{from{filter:drop-shadow(0 0 5px rgba(162,26,255,.35));transform:rotate(-7deg) scale(.96)}to{filter:drop-shadow(0 0 22px rgba(210,70,255,.9));transform:rotate(7deg) scale(1.04)}}
 @media(max-width:760px){.hero-backdrop{transform:none}.hero-art img{animation-duration:14s}.hero:after{inset:0}.project-row:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.hero:after,.hero-art img,.hero-copy,.hero-focus,.art-stamp{animation:none!important}.hero-backdrop,.hero-art img{transform:none!important}.featured-project,.cap-card,.journal-inner,.project-row{transition:none!important}}
+
+
+/* GHOSTLORD VOID / OBSIDIAN refinement — restrained accent, sharper editorial hierarchy */
+:root{
+ --ink:#050505;--deep:#09090c;--panel:#101014;--panel2:#15131b;
+ --paper:#f5f3f7;--muted:#aaa5b2;--quiet:#77717f;
+ --line:rgba(255,255,255,.09);--line-strong:rgba(157,78,221,.42);
+ --violet:#9d4edd;--purple:#7b2cbf;--pink:#c77dff;--red:#ff334d;
+ --page:min(1280px,calc(100% - 112px));
+}
+body{background:#050505}
+.header{background:rgba(5,5,5,.82);border-bottom-color:rgba(255,255,255,.07)}
+.header.is-scrolled{background:rgba(5,5,5,.96)}
+.brand-mark{background:linear-gradient(145deg,#c77dff,#7b2cbf 65%,#35134e);text-shadow:0 0 14px rgba(157,78,221,.3)}
+.brand-name>span{color:#c77dff}
+.nav a:hover,.nav a[aria-current=location]{color:#d7b2f5;text-shadow:none}
+.nav a:after{background:#9d4edd;box-shadow:0 0 9px rgba(157,78,221,.35)}
+.header-cta{border-color:rgba(157,78,221,.55);box-shadow:none}
+.hero{background:#050505}
+.hero-backdrop{background:linear-gradient(90deg,rgba(5,5,5,.98) 0%,rgba(5,5,5,.88) 25%,rgba(5,5,5,.3) 55%,rgba(5,5,5,.02) 82%),linear-gradient(0deg,rgba(5,5,5,.94),transparent 34%,rgba(5,5,5,.12))}
+.hero:before{opacity:.045}
+.hero:after{background:radial-gradient(ellipse at 72% 42%,rgba(157,78,221,.11),transparent 36%),radial-gradient(ellipse at 20% 78%,rgba(123,44,191,.07),transparent 32%)}
+.hero h1>span{text-shadow:0 2px 0 #24152d,0 0 24px rgba(199,125,255,.12)}
+.hero h1>b{color:#c9c2d0;text-shadow:none}
+.hero h1>strong{text-shadow:0 0 22px rgba(157,78,221,.18)}
+.hero h1>strong span{color:#c77dff}
+.hero-tagline{color:#e8e2ed}
+.button-primary{background:#6f2da8;border-color:#a76ad4;box-shadow:0 5px 24px rgba(123,44,191,.18)}
+.button-ghost{border-color:rgba(199,125,255,.42)}
+.hero-focus{background:rgba(12,12,15,.84);box-shadow:0 12px 36px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.045)}
+.ticker{border-color:rgba(255,255,255,.07)}
+.ticker-track span b{color:#c77dff}
+.section-count,.eyebrow{color:#c4a1df}
+.section-heading h2 em,.featured-copy h3 em,.principle h3 em,.journal h2 em{color:#c77dff}
+.featured-project{background:#0b0b0e;border-color:rgba(255,255,255,.1);box-shadow:0 20px 70px rgba(0,0,0,.32)}
+.featured-project:hover,.cap-card:hover,.journal-inner:hover{border-color:rgba(157,78,221,.42);box-shadow:0 22px 60px rgba(0,0,0,.4)}
+.apex-visual{background:radial-gradient(circle at 50% 50%,rgba(123,44,191,.18),transparent 48%),#08080b}
+.apex-core{box-shadow:0 0 28px rgba(157,78,221,.24)}
+.project-link,.all-work a{color:#d7b2f5}
+.project-arrow{border-color:rgba(255,255,255,.15)}
+.project-arrow:hover{border-color:#9d4edd;box-shadow:0 0 18px rgba(157,78,221,.18)}
+.capabilities-section{background:#08080a}
+.cap-card{background:#101014;border-color:rgba(255,255,255,.085)}
+.cap-card-violet{background:linear-gradient(145deg,#171020,#100d15 72%);border-color:rgba(157,78,221,.25)}
+.cap-card-wide{background:#0d0d10}
+.cap-pills span{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.025)}
+.principle{border-color:rgba(255,255,255,.1)}
+.principle-symbol{color:#c77dff}
+.journal-inner{background:linear-gradient(120deg,#111015,#09090b);border-color:rgba(255,255,255,.1)}
+.contact{background:#09080c}
+.contact-status i,.project-state i{background:#a78bfa;box-shadow:0 0 10px rgba(167,139,250,.5)}
+.button-lime{background:#f0eaf5;color:#130d18}
+.footer{border-color:rgba(255,255,255,.09)}
+.footer-brand .brand-mark{background:linear-gradient(145deg,#c77dff,#7b2cbf 65%,#35134e)}
+.scroll-progress span{background:linear-gradient(90deg,#7b2cbf,#c77dff);box-shadow:0 0 10px rgba(157,78,221,.3)}
+::selection{background:#7b2cbf;color:#fff}
+@media(max-width:760px){
+ .nav{background:rgba(5,5,5,.98);border-bottom-color:rgba(157,78,221,.25)}
+ .hero-backdrop{background:linear-gradient(180deg,rgba(5,5,5,.1),rgba(5,5,5,.24) 40%,rgba(5,5,5,.94) 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero:after,.hero-art img,.art-stamp{animation:none!important}
+}
