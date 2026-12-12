@@ -32,3 +32,13 @@
 @media(max-width:760px){.universe-command,.void-terminal{padding-top:62px;padding-bottom:62px}.command-toolbar{align-items:flex-start;flex-direction:column}.command-grid{grid-template-columns:1fr 1fr;gap:8px}.command-card{min-height:205px;padding:15px;gap:12px}.command-card strong{font-size:17px}.command-card p{font-size:11px}.command-card-top,.command-card-foot{font-size:8px}.terminal-window{margin-top:24px}.terminal-top{padding-inline:12px;font-size:8px;gap:9px}.terminal-screen{min-height:190px;padding:17px;font-size:11px}.terminal-form{padding:12px;gap:8px;font-size:9px}.terminal-form input{font-size:11px}.terminal-form button{padding:8px}.terminal-shortcuts{padding-inline:12px}.void-universe{padding-top:65px;padding-bottom:65px}.universe-orbit-art{max-width:290px}.universe-core{width:82px;height:82px;font-size:29px}.command-foot{font-size:8px}}
 @media(max-width:390px){.command-grid{grid-template-columns:1fr}.command-card{min-height:175px}.command-foot{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.command-card,.universe-dimensions a i{transition:none}.ring-a,.ring-b{animation:none}}
+
+/* Cinematic hero telemetry overlay */
+.hero-main{position:relative}
+.hero-hud{position:absolute;right:2.5%;bottom:4%;z-index:3;display:grid;grid-template-columns:auto 1px auto;align-items:center;gap:13px;color:rgba(235,224,245,.72);font:8px/1.7 var(--mono);letter-spacing:.12em;pointer-events:none}
+.hud-line{height:34px;background:linear-gradient(180deg,transparent,#c77dff,transparent)}
+.hud-orbit{grid-column:3;grid-row:1 / span 2;justify-self:end;font-size:23px;color:#c77dff;text-shadow:0 0 16px rgba(199,125,255,.6);animation:hud-turn 18s linear infinite}
+.hud-coordinate{grid-column:1 / span 2;grid-row:2}
+@keyframes hud-turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero-hud{right:0;bottom:2%;transform:scale(.82);transform-origin:right bottom}.hud-kicker,.hud-coordinate{font-size:7px}.hud-orbit{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.hud-orbit{animation:none}}
