@@ -122,4 +122,22 @@
       }, { passive: true });
     });
   }
+
+
+  // Live public GitHub profile telemetry. Gracefully retains placeholders on API failure.
+  const statNodes = $$('[data-github-stat]');
+  const updatedNode = $('[data-github-updated]');
+  if (statNodes.length) {
+    fetch('https://api.github.com/users/GhostLORD-Void', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(response => { if (!response.ok) throw new Error('GitHub API ' + response.status); return response.json(); })
+      .then(profile => {
+        statNodes.forEach(node => {
+          const key = node.dataset.githubStat;
+          const value = Number(profile[key]);
+          if (Number.isFinite(value)) node.textContent = value.toLocaleString();
+        });
+        if (updatedNode) updatedNode.textContent = 'UPDATED ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      })
+      .catch(() => { if (updatedNode) updatedNode.textContent = 'LIVE DATA TEMPORARILY UNAVAILABLE'; });
+  }
 })();
