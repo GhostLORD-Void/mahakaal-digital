@@ -163,3 +163,19 @@ body{background:#050505}
  html{scroll-behavior:auto}
  .hero:after,.hero-art img,.art-stamp{animation:none!important}
 }
+
+/* Live GitHub signal — compact editorial telemetry. */
+.live-signal{padding-top:78px;padding-bottom:78px;border-bottom:1px solid rgba(255,255,255,.08);background:radial-gradient(ellipse at 80% 30%,rgba(123,44,191,.12),transparent 42%),#070708}
+.signal-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}
+.signal-head h2{margin:10px 0 0;font:600 clamp(34px,5vw,62px)/.98 var(--display);letter-spacing:-.065em}
+.signal-head h2 em{color:#c77dff;font-style:normal}
+.signal-note{max-width:300px;color:var(--muted);font-size:13px;line-height:1.7}
+.signal-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.018)}
+.signal-stat{min-height:150px;padding:24px;border-right:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+.signal-stat:last-child{border-right:0}.signal-label,.signal-stat small,.signal-foot{font:9px var(--mono);letter-spacing:.13em;color:#a79eaf}
+.signal-stat strong{font:600 clamp(34px,4vw,54px)/1 var(--display);letter-spacing:-.06em;color:#f5f3f7;font-variant-numeric:tabular-nums}
+.signal-stat small{color:#82788d}.signal-status strong{font-size:32px;color:#d8c2e9;letter-spacing:-.03em}
+.signal-dot{display:inline-block;width:8px;height:8px;margin:0 0 5px 10px;border-radius:50%;background:#a78bfa;box-shadow:0 0 14px #a78bfa;animation:signal-pulse 1.8s infinite}
+.signal-foot{display:flex;justify-content:space-between;gap:18px;margin-top:16px}.signal-foot a{color:#d7b2f5}
+@keyframes signal-pulse{50%{opacity:.35;transform:scale(.72)}}
+@media(max-width:760px){.live-signal{padding-top:55px;padding-bottom:55px}.signal-head{display:block}.signal-note{margin-top:15px}.signal-grid{grid-template-columns:repeat(2,1fr)}.signal-stat{min-height:118px;padding:17px;border-bottom:1px solid rgba(255,255,255,.09)}.signal-stat:nth-child(2){border-right:0}.signal-stat:nth-child(3),.signal-stat:nth-child(4){border-bottom:0}.signal-stat strong{font-size:38px}.signal-status strong{font-size:28px}.signal-foot{font-size:7px}}
